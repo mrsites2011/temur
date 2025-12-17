@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>XIV asr Turon – Mantiqiy test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at top,#1f2937,#000);font-family:Arial,sans-serif;color:#fff}
+.container{width:95%;max-width:900px;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);border-radius:22px;padding:24px;box-shadow:0 0 40px rgba(0,0,0,.6)}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{margin:0;font-size:22px} #progress{opacity:.8}
+.question{display:none}
+.question.active{display:block}
+.question p{font-size:18px}
+.variants{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.variants button,.enter-btn{padding:12px;border:none;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;font-size:16px;cursor:pointer}
+.input-wrap{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:180px;padding:12px;border-radius:12px;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:16px}
+#result{display:none}
+.result-item{padding:10px;border-radius:12px;background:rgba(255,255,255,.08);margin-bottom:8px}
+.correct{border-left:4px solid #22c55e}
+.wrong{border-left:4px solid #ef4444}
+</style>
+</head>
+<body>
+<div class="container">
+<header><h1>XIV asr Turon</h1><div id="progress">1 / 20</div></header>
+
+<!-- 1 -->
+<div class="question active" data-type="mc" data-answer="B">
+<p>1. XIV asrning 40-yillarida Chigʻatoy ulusida ogʻir siyosiy ahvol yuzaga kelishining asosiy sababi nima edi?</p>
+<div class="variants">
+<button onclick="answerMC('A')">A. Tashqi bosqinlar</button>
+<button onclick="answerMC('B')">B. Sulolalar o‘rtasidagi nizo va ichki urushlar</button>
+<button onclick="answerMC('C')">C. Savdo yo‘llarining yopilishi</button>
+<button onclick="answerMC('D')">D. Soliq tizimining bekor qilinishi</button>
+</div></div>
+
+<!-- 2 (yopiq) -->
+<div class="question" data-type="input" data-answer="XIV asrning 40-50-yillari">
+<p>2. Chigʻatoy ulusida parokandalik kuchaygan davr qaysi yillar hisoblanadi?</p>
+<div class="input-wrap"><input><button class="enter-btn" onclick="answerInputBtn()">Enter</button></div></div>
+
+<!-- 3 -->
+<div class="question" data-type="mc" data-answer="C">
+<p>3. Mo‘g‘ul xoni Qozonxon qaysi davlatda hokimiyatni idora qilgan?</p>
+<div class="variants">
+<button onclick="answerMC('A')">A. Oltin O‘rda</button>
+<button onclick="answerMC('B')">B. Mo‘g‘uliston</button>
+<button onclick="answerMC('C')">C. Chigʻatoy ulusi</button>
+<button onclick="answerMC('D')">D. Xuroson</button>
+</div></div>
+
+<!-- 4 -->
+<div class="question" data-type="mc" data-answer="A">
+<p>4. Qozonxon qaysi jangda halok bo‘lgan?</p>
+<div class="variants">
+<button onclick="answerMC('A')">A. Qarshi yaqinidagi jang</button>
+<button onclick="answerMC('B')">B. Loy jangi</button>
+<button onclick="answerMC('C')">C. Samarqand jangi</button>
+<button onclick="answerMC('D')">D. Buxoro jangi</button>
+</div></div>
+
+<!-- 5 (yopiq) -->
+<div class="question" data-type="input" data-answer="Qazag'on">
+<p>5. Qarshi yaqinidagi jangda Qozonxon ustidan g‘alaba qozongan amir kim edi?</p>
+<div class="input-wrap"><input><button class="enter-btn" onclick="answerInputBtn()">Enter</button></div></div>
+
+<!-- 6 -->
+<div class="question" data-type="mc" data-answer="D">
+<p>6. Amir Qazag‘on nima sababdan xon bo‘la olmagan?</p>
+<div class="variants">
+<button onclick="answerMC('A')">A. Xalq tomonidan tan olinmagan</button>
+<button onclick="answerMC('B')">B. Yosh bo‘lgan</button>
+<button onclick="answerMC('C')">C. Harbiy kuchi yetarli bo‘lmagan</button>
+<button onclick="answerMC('D')">D. Chingiziylar sulolasidan bo‘lmagan</button>
+</div></div>
+
+<!-- 7 -->
+<div class="question" data-type="mc" data-answer="B">
+<p>7. Amir Qazag‘on taxtga o‘tqazgan birinchi chingiziy xon kim edi?</p>
+<div class="variants">
+<button onclick="answerMC('A')">A. Temurshoh</button>
+<button onclick="answerMC('B')">B. Donishmandchaxon</button>
+<button onclick="answerMC('C')">C. Bayonqulixon</button>
+<button onclick="answerMC('D')">D. Hoji Barlos</button>
+</div></div>
+
+<!-- 8 (yopiq) -->
+<div class="question" data-type="input" data-answer="1358">
+<p>8. Amir Qazag‘on qaysi yilda fitnachilar tomonidan o‘ldirilgan?</p>
+<div class="input-wrap"><input><button class="enter-btn" onclick="answerInputBtn()">Enter</button></div></div>
+
+<!-- 9 -->
+<div class="question" data-type="mc" data-answer="C">
+<p>9. Temurshoh hukmronligi davrida Chigʻatoy ulusida qanday holat yuzaga keldi?</p>
+<div class="variants">
+<button onclick="answerMC('A')">A. Markazlashuv kuchaydi</button>
+<button onclick="answerMC('B')">B. Savdo rivojlandi</button>
+<button onclick="answerMC('C')">C. Mayda bekliklarga bo‘linish kuchaydi</button>
+<button onclick="answerMC('D')">D. Tinchlik mustahkamlandi</button>
+</div></div>
+
+<!-- 10 -->
+<div class="question" data-type="mc" data-answer="A">
+<p>10. Tug‘luq Temur qayerda xon deb e’lon qilingan?</p>
+<div class="variants">
+<button onclick="answerMC('A')">A. Mo‘g‘uliston</button>
+<button onclick="answerMC('B')">B. Movarounnahr</button>
+<button onclick="answerMC('C')">C. Xuroson</button>
+<button onclick="answerMC('D')">D. Oltin O‘rda</button>
+</div></div>
+
+<!-- 11 (yopiq) -->
+<div class="question" data-type="input" data-answer="1360">
+<p>11. Tug‘luq Temurning Movarounnahrga yurishi qaysi yilda bo‘lgan?</p>
+<div class="input-wrap"><input><button class="enter-btn" onclick="answerInputBtn()">Enter</button></div></div>
+
+<!-- 12 -->
+<div class="question" data-type="mc" data-answer="D">
+<p>12. Tug‘luq Temur yurishi davrida tarixda ilk bor nomi tilga olingan shaxs kim?</p>
+<div class="variants">
+<button onclick="answerMC('A')">A. Amir Husayn</button>
+<button onclick="answerMC('B')">B. Bayonqulixon</button>
+<button onclick="answerMC('C')">C. Hoji Barlos</button>
+<button onclick="answerMC('D')">D. Amir Temur</button>
+</div></div>
+
+<!-- 13 -->
+<div class="question" data-type="mc" data-answer="B">
+<p>13. Kesh hokimi bo‘lgan shaxs kim edi?</p>
+<div class="variants">
+<button onclick="answerMC('A')">A. Bayonqulixon</button>
+<button onclick="answerMC('B')">B. Hoji Barlos</button>
+<button onclick="answerMC('C')">C. Temurshoh</button>
+<button onclick="answerMC('D')">D. Donishmandchaxon</button>
+</div></div>
+
+<!-- 14 (yopiq) -->
+<div class="question" data-type="input" data-answer="Amir Temur">
+<p>14. Hoji Barlos bilan birga yo‘lga chiqqan uning qarindoshi kim edi?</p>
+<div class="input-wrap"><input><button class="enter-btn" onclick="answerInputBtn()">Enter</button></div></div>
+
+<!-- 15 -->
+<div class="question" data-type="mc" data-answer="A">
+<p>15. Amir Temur vatanni tark etmaslik uchun qanday qaror qabul qiladi?</p>
+<div class="variants">
+<button onclick="answerMC('A')">A. Tug‘luq Temur xizmatiga kiradi</button>
+<button onclick="answerMC('B')">B. Xurosonda qoladi</button>
+<button onclick="answerMC('C')">C. Urushdan voz kechadi</button>
+<button onclick="answerMC('D')">D. Samarqandga ketadi</button>
+</div></div>
+
+<div id="result"><h2>Natija</h2><div id="finalScore"></div><div id="resultBox"></div></div>
+</div>
+<script>
+const questions=[...document.querySelectorAll('.question')];
+let index=0,correct=0;const log=[];
+function updateProgress(){document.getElementById('progress').innerText=(index+1)+' / '+questions.length}
+function next(){questions[index].classList.remove('active');index++;if(index<questions.length){questions[index].classList.add('active');updateProgress()}else showResult()}
+function answerMC(v){const q=questions[index];const ok=v.toLowerCase()===q.dataset.answer.toLowerCase();if(ok)correct++;log.push({i:index+1,u:v,c:q.dataset.answer,o:ok});setTimeout(next,200)}
+function answerInputBtn(){const q=questions[index];const u=q.querySelector('input').value.trim();const ok=u.toLowerCase()===q.dataset.answer.toLowerCase();if(ok)correct++;log.push({i:index+1,u:u,c:q.dataset.answer,o:ok});next()}
+function showResult(){document.getElementById('progress').style.display='none';document.querySelectorAll('.question').forEach(q=>q.style.display='none');const r=document.getElementById('result');r.style.display='block';document.getElementById('finalScore').innerText='To‘g‘ri javoblar: '+correct+' / '+questions.length;const box=document.getElementById('resultBox');log.forEach(x=>{const d=document.createElement('div');d.className='result-item '+(x.o?'correct':'wrong');d.innerText=x.i+'-savol: to‘g‘ri javob ('+x.c+'), siz {'+x.u+'} — '+(x.o?'to‘g‘ri':'noto‘g‘ri');box.appendChild(d)})}
+</script>
+</body>
+</html>
